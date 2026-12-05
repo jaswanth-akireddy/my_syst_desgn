@@ -3,6 +3,13 @@
 One episode a day, about 10–12 minutes each, made for listening on earbuds while you do other things.
 Two hosts: **Asha** explains, **Dev** asks the questions you would ask. Each episode has a script and short show notes in `episodes/`.
 
+**Tailored for:** 3.5 years of experience, aiming at mid-level (L4/SDE-2) interviews first, with no deadline. The long-term goal is to be genuinely strong at system design, so the path keeps going past the mid-level bar.
+
+What that means in practice:
+- **Mid-level bar (Phases 0–5):** solid fundamentals, a clean working design, and correct trade-offs. At this level the interviewer usually steers the deep dives, so you need to answer probes well rather than lead them.
+- **Beyond (Phases 6–7):** senior and staff habits like leading deep dives, operations, and cost. Learning these early is what makes a mid-level candidate stand out.
+- Case studies in Phase 5 are marked **★** when they are common at mid level.
+
 The path goes from concepts to interview skill to depth:
 
 | Phase | What you get | Episodes |
@@ -72,18 +79,18 @@ About 72 episodes, so roughly 10–11 weeks at one a day.
 - [ ] **38** Vector databases and embeddings
 
 ## Phase 5 — Case studies
-- [ ] **39** URL shortener
-- [ ] **40** Rate limiter as a service
-- [ ] **41** News feed (Twitter / Instagram)
-- [ ] **42** Chat app (WhatsApp)
-- [ ] **43** Notification system
-- [ ] **44** Ticket booking (Ticketmaster)
+- [ ] **39** URL shortener ★
+- [ ] **40** Rate limiter as a service ★
+- [ ] **41** News feed (Twitter / Instagram) ★
+- [ ] **42** Chat app (WhatsApp) ★
+- [ ] **43** Notification system ★
+- [ ] **44** Ticket booking (Ticketmaster) ★
 - [ ] **45** Ride sharing (Uber)
 - [ ] **46** Video streaming (YouTube / Netflix)
 - [ ] **47** File sync (Dropbox / Google Drive)
-- [ ] **48** Web crawler
-- [ ] **49** Search autocomplete
-- [ ] **50** Top-K and leaderboards
+- [ ] **48** Web crawler ★
+- [ ] **49** Search autocomplete ★
+- [ ] **50** Top-K and leaderboards ★
 - [ ] **51** Payment system
 - [ ] **52** Distributed key-value store
 - [ ] **53** Ad click aggregator
@@ -104,8 +111,8 @@ About 72 episodes, so roughly 10–11 weeks at one a day.
 
 ## Phase 7 — Mock interviews
 - [ ] **66** Mock: design a URL shortener (mid-level bar)
-- [ ] **67** Mock: design a news feed (senior bar)
-- [ ] **68** Mock: design a chat system (senior bar)
+- [ ] **67** Mock: design a news feed (mid-level bar)
+- [ ] **68** Mock: design a chat system (mid-level bar)
 - [ ] **69** Mock: design a ticket booking system (senior bar)
 - [ ] **70** Mock: design a payment system (staff bar)
 - [ ] **71** Mock: design an LLM serving platform (staff bar)
