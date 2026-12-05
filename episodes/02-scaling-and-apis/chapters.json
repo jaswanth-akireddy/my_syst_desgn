@@ -1,0 +1,85 @@
+{
+ "duration": 2282.6,
+ "chapters": [
+  {
+   "title": "Welcome back",
+   "start": 0.0
+  },
+  {
+   "title": "Vertical scaling: a bigger machine",
+   "start": 67.2
+  },
+  {
+   "title": "Horizontal scaling: more machines",
+   "start": 166.4
+  },
+  {
+   "title": "What stateless really means",
+   "start": 225.6
+  },
+  {
+   "title": "Where state does live, and why it's harder",
+   "start": 469.8
+  },
+  {
+   "title": "Autoscaling",
+   "start": 538.1
+  },
+  {
+   "title": "Monolith or microservices",
+   "start": 669.0
+  },
+  {
+   "title": "Service discovery and the API gateway",
+   "start": 819.8
+  },
+  {
+   "title": "A growth story: from one server to millions of users",
+   "start": 912.9
+  },
+  {
+   "title": "API design: resources and verbs",
+   "start": 1077.8
+  },
+  {
+   "title": "Who is the user: never trust the body",
+   "start": 1248.4
+  },
+  {
+   "title": "Pagination",
+   "start": 1300.5
+  },
+  {
+   "title": "Versioning and changing an API safely",
+   "start": 1421.6
+  },
+  {
+   "title": "Authentication and authorization",
+   "start": 1493.6
+  },
+  {
+   "title": "Rate limiting and protecting the API",
+   "start": 1618.4
+  },
+  {
+   "title": "Slow operations: two oh two and status endpoints",
+   "start": 1693.1
+  },
+  {
+   "title": "Making APIs fast: HTTP caching and fewer round trips",
+   "start": 1800.2
+  },
+  {
+   "title": "Common mistakes in the API step",
+   "start": 1913.0
+  },
+  {
+   "title": "Practice: design two APIs out loud",
+   "start": 1967.8
+  },
+  {
+   "title": "Recap",
+   "start": 2134.5
+  }
+ ]
+}

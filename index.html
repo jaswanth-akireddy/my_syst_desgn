@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>System Design Daily</title>
+<meta name="theme-color" content="#14161a">
+<link rel="alternate" type="application/rss+xml" title="System Design Daily" href="feed.xml">
+<style>
+:root{
+  --bg:#14161a; --panel:#1c1f25; --panel2:#23272f; --line:#2e333c;
+  --text:#e9e6df; --muted:#9a9890; --accent:#e8b04b; --accent2:#7fb3a6; --done:#6c8f6a;
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent2)}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 200px}
+header h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,6vw,44px);letter-spacing:-.01em;margin:8px 0 6px}
+header p{color:var(--muted);margin:0 0 14px;line-height:1.5}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel)}
+.pill a{text-decoration:none}
+.progressbar{height:6px;background:var(--panel2);border-radius:4px;margin:18px 0 4px;overflow:hidden}
+.progressbar i{display:block;height:100%;background:var(--done);width:0}
+h2.phase{font-family:var(--serif);font-weight:600;font-size:20px;margin:34px 0 10px;color:var(--accent)}
+.ep{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.ep:hover{border-color:#4a505b}
+.ep.current{border-color:var(--accent)}
+.ep.locked{opacity:.45;cursor:default}
+.num{font-family:var(--serif);font-size:22px;min-width:34px;color:var(--muted);line-height:1.1}
+.ep .t{font-size:15.5px;line-height:1.4}
+.ep .s{font-size:12.5px;color:var(--muted);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap}
+.star{color:var(--accent)}
+.check{color:var(--done)}
+.bar{height:3px;background:var(--panel2);border-radius:2px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.detail{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;cursor:auto}
+.chap{display:flex;justify-content:space-between;gap:12px;padding:8px 6px;border-radius:7px;font-size:14px;cursor:pointer}
+.chap:hover{background:var(--panel2)}
+.chap.on{color:var(--accent)}
+.chap span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.notes{font-size:14px;line-height:1.6;color:#d6d3cb}
+.notes table{border-collapse:collapse;font-size:13px}
+.notes td,.notes th{border:1px solid var(--line);padding:4px 8px}
+.notes h1{font-size:17px;font-family:var(--serif)}
+details summary{cursor:pointer;color:var(--accent2);font-size:14px;margin:10px 0 4px}
+/* player */
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(28,31,37,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.player .in{max-width:820px;margin:0 auto}
+.now{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now small{color:var(--muted)}
+.seek{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin:8px 0}
+input[type=range]{flex:1;accent-color:var(--accent);height:24px}
+.ctrls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btns{display:flex;gap:8px;align-items:center}
+button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;min-width:44px;min-height:44px}
+button:hover{border-color:#4a505b}
+button.play{background:var(--accent);color:#1a1a1a;border:none;font-size:18px;min-width:56px;border-radius:50%;min-height:56px}
+.speed{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.speed button{padding:6px 9px;min-width:0;min-height:36px;font-size:13px}
+.speed button.on{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+.hidden{display:none}
+@media (max-width:560px){.ctrls{flex-direction:column;align-items:stretch}.speed{justify-content:center}.btns{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="meta"><span class="pill">🎧 Audio course</span><span class="pill" id="count"></span><span class="pill"><a href="feed.xml">Podcast feed (RSS)</a></span></div>
+    <h1>System Design Daily</h1>
+    <p id="desc"></p>
+    <div class="progressbar"><i id="overall"></i></div>
+    <div class="meta" id="overallText"></div>
+  </header>
+  <main id="list"></main>
+</div>
+
+<div class="player hidden" id="player">
+  <div class="in">
+    <div class="now" id="now"></div>
+    <div class="seek"><span id="cur">0:00</span><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span></div>
+    <div class="ctrls">
+      <div class="btns">
+        <button id="back30" title="Back 30 seconds">−30</button>
+        <button id="back15" title="Back 15 seconds">−15</button>
+        <button class="play" id="play" title="Play / pause">▶</button>
+        <button id="fwd15" title="Forward 15 seconds">+15</button>
+        <button id="fwd30" title="Forward 30 seconds">+30</button>
+      </div>
+      <div class="speed" id="speeds"></div>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+const $ = s => document.querySelector(s);
+const audio = $('#audio');
+const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2, 2.5];
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('sdd:'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('sdd:'+k, JSON.stringify(v)); }catch(e){} }
+};
+let data, all = [], cur = null, openSlug = null;
+const fmt = s => { s = Math.max(0, Math.floor(s||0)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h+':'+String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
+const mins = s => Math.round(s/60) + ' min';
+
+function progressOf(e){ const p = store.get('pos:'+e.slug, 0); return e.duration ? Math.min(1, p/e.duration) : 0; }
+function isDone(e){ return store.get('done:'+e.slug, false); }
+
+function render(){
+  const list = $('#list'); list.innerHTML = '';
+  for (const ph of data.phases){
+    const h = document.createElement('h2'); h.className='phase'; h.textContent = ph.name; list.appendChild(h);
+    for (const e of ph.episodes){
+      const d = document.createElement('div');
+      d.className = 'ep' + (e.released ? '' : ' locked') + (cur && cur.slug===e.slug ? ' current' : '');
+      const status = !e.released ? 'Coming soon' : isDone(e) ? '<span class="check">✓ Finished</span>'
+        : progressOf(e) > 0.01 ? fmt(e.duration - store.get('pos:'+e.slug,0)) + ' left' : mins(e.duration);
+      d.innerHTML = `<div class="num">${String(e.num).padStart(2,'0')}</div><div style="flex:1;min-width:0">
+        <div class="t">${e.title}${e.star ? ' <span class="star" title="Common at mid level">★</span>' : ''}</div>
+        <div class="s"><span>${status}</span>${e.released ? `<span>${e.chapters.length} chapters</span>` : ''}</div>
+        ${e.released && !isDone(e) ? `<div class="bar"><i style="width:${progressOf(e)*100}%"></i></div>` : ''}
+        <div class="detail-slot"></div></div>`;
+      if (e.released){
+        d.addEventListener('click', ev => {
+          if (ev.target.closest('.detail')) return;
+          openSlug = openSlug === e.slug ? null : e.slug;
+          if (!cur || cur.slug !== e.slug) load(e, true);
+          render();
+        });
+        if (openSlug === e.slug) d.querySelector('.detail-slot').appendChild(detail(e));
+      }
+      list.appendChild(d);
+    }
+  }
+  const rel = all.filter(e=>e.released), done = rel.filter(isDone).length;
+  $('#count').textContent = `${rel.length} of ${all.length} episodes ready`;
+  $('#overall').style.width = (all.length ? done/all.length*100 : 0) + '%';
+  const hours = rel.reduce((a,e)=>a+e.duration,0)/3600;
+  $('#overallText').textContent = `${done} finished · ${hours.toFixed(1)} hours available`;
+}
+
+function detail(e){
+  const w = document.createElement('div'); w.className='detail';
+  const chaps = e.chapters.map((c,i) => `<div class="chap" data-i="${i}"><span>${c.title}</span><span>${fmt(c.start)}</span></div>`).join('');
+  w.innerHTML = `${chaps}
+    <details><summary>Show notes</summary><div class="notes">${e.notes_html || 'No notes yet.'}</div></details>
+    <div style="font-size:13px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap">
+      <a href="${e.script}">Read the script</a><a href="${e.audio}" download>Download MP3</a>
+      <a href="#" class="toggleDone">${isDone(e) ? 'Mark as not finished' : 'Mark as finished'}</a></div>`;
+  w.querySelectorAll('.chap').forEach(el => el.addEventListener('click', () => {
+    if (!cur || cur.slug !== e.slug) load(e, false);
+    seekTo(e.chapters[+el.dataset.i].start); audio.play();
+  }));
+  w.querySelector('.toggleDone').addEventListener('click', ev => { ev.preventDefault(); store.set('done:'+e.slug, !isDone(e)); render(); });
+  return w;
+}
+
+function seekTo(t){ if (audio.readyState >= 1) audio.currentTime = t; else audio.addEventListener('loadedmetadata', () => audio.currentTime = t, {once:true}); }
+
+function load(e, autoplay){
+  cur = e; store.set('last', e.slug);
+  audio.src = e.audio;
+  audio.playbackRate = store.get('speed', 1);
+  const saved = store.get('pos:'+e.slug, 0);
+  seekTo(saved > e.duration - 5 ? 0 : saved);
+  $('#player').classList.remove('hidden');
+  $('#now').innerHTML = `<b>${String(e.num).padStart(2,'0')}</b> · ${e.title}`;
+  $('#dur').textContent = fmt(e.duration);
+  if ('mediaSession' in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({ title: `${e.num}. ${e.title}`, artist: 'System Design Daily', album: 'System Design Daily' });
+  }
+  if (autoplay) audio.play().catch(()=>{});
+}
+
+function setSpeed(s){
+  audio.playbackRate = s; audio.defaultPlaybackRate = s; store.set('speed', s);
+  document.querySelectorAll('#speeds button').forEach(b => b.classList.toggle('on', +b.dataset.s === s));
+}
+SPEEDS.forEach(s => { const b = document.createElement('button'); b.textContent = s + '×'; b.dataset.s = s; b.onclick = () => setSpeed(s); $('#speeds').appendChild(b); });
+
+const skip = d => { audio.currentTime = Math.max(0, Math.min((audio.duration||0), audio.currentTime + d)); };
+$('#back30').onclick = () => skip(-30); $('#back15').onclick = () => skip(-15);
+$('#fwd15').onclick = () => skip(15);   $('#fwd30').onclick = () => skip(30);
+$('#play').onclick = () => audio.paused ? audio.play() : audio.pause();
+audio.addEventListener('play', () => { $('#play').textContent = '❚❚'; audio.playbackRate = store.get('speed',1); });
+audio.addEventListener('pause', () => { $('#play').textContent = '▶'; });
+let lastSave = 0, seeking = false;
+audio.addEventListener('timeupdate', () => {
+  if (!cur) return;
+  const t = audio.currentTime, d = audio.duration || cur.duration;
+  $('#cur').textContent = fmt(t);
+  if (!seeking) $('#pos').value = d ? t/d*1000 : 0;
+  if (Date.now() - lastSave > 3000){ lastSave = Date.now(); store.set('pos:'+cur.slug, t); }
+  document.querySelectorAll('.chap').forEach((el,i) => {
+    const c = cur.chapters, on = openSlug === cur.slug && t >= c[i].start && (i === c.length-1 || t < c[i+1].start);
+    el.classList.toggle('on', on);
+  });
+});
+audio.addEventListener('ended', () => {
+  store.set('done:'+cur.slug, true); store.set('pos:'+cur.slug, 0);
+  const rel = all.filter(e=>e.released), i = rel.findIndex(e=>e.slug===cur.slug);
+  if (rel[i+1]) { openSlug = rel[i+1].slug; load(rel[i+1], true); }
+  render();
+});
+$('#pos').addEventListener('input', () => { seeking = true; const d = audio.duration || cur.duration; $('#cur').textContent = fmt($('#pos').value/1000*d); });
+$('#pos').addEventListener('change', () => { const d = audio.duration || cur.duration; audio.currentTime = $('#pos').value/1000*d; seeking = false; });
+window.addEventListener('pagehide', () => { if (cur) store.set('pos:'+cur.slug, audio.currentTime); });
+document.addEventListener('keydown', ev => {
+  if (ev.target.tagName === 'INPUT') return;
+  if (ev.code === 'Space'){ ev.preventDefault(); $('#play').click(); }
+  if (ev.code === 'ArrowLeft') skip(-15); if (ev.code === 'ArrowRight') skip(15);
+});
+if ('mediaSession' in navigator){
+  const ms = navigator.mediaSession;
+  ms.setActionHandler('play', () => audio.play()); ms.setActionHandler('pause', () => audio.pause());
+  ms.setActionHandler('seekbackward', d => skip(-(d.seekOffset||15)));
+  ms.setActionHandler('seekforward', d => skip(d.seekOffset||15));
+  try { ms.setActionHandler('seekto', d => { audio.currentTime = d.seekTime; }); } catch(e){}
+}
+
+fetch('episodes.json', {cache:'no-cache'}).then(r => r.json()).then(j => {
+  data = j; all = j.phases.flatMap(p => p.episodes);
+  $('#desc').textContent = j.show.description;
+  const last = all.find(e => e.released && e.slug === store.get('last', null)) || all.find(e => e.released && !isDone(e));
+  setSpeed(store.get('speed', 1));
+  if (last){ openSlug = last.slug; load(last, false); }
+  render();
+}).catch(() => { $('#list').innerHTML = '<p>Could not load episodes.</p>'; });
+</script>
+</body>
+</html>

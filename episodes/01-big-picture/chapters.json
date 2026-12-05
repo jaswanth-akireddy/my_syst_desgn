@@ -1,0 +1,73 @@
+{
+ "duration": 2974.3,
+ "chapters": [
+  {
+   "title": "Welcome",
+   "start": 0.0
+  },
+  {
+   "title": "What system design is",
+   "start": 98.6
+  },
+  {
+   "title": "How the interview works and how you're graded",
+   "start": 211.8
+  },
+  {
+   "title": "The path through this course",
+   "start": 490.9
+  },
+  {
+   "title": "Following one request: finding the server with DNS",
+   "start": 623.2
+  },
+  {
+   "title": "Opening a connection: TCP, UDP, QUIC, and TLS",
+   "start": 788.9
+  },
+  {
+   "title": "Sending the request: HTTP and API styles",
+   "start": 973.1
+  },
+  {
+   "title": "Load balancers: layer four and layer seven",
+   "start": 1173.4
+  },
+  {
+   "title": "Inside the data center: the life of a feed request",
+   "start": 1360.4
+  },
+  {
+   "title": "Live updates: polling, long polling, server-sent events, and WebSockets",
+   "start": 1506.0
+  },
+  {
+   "title": "Distance, regions, and CDNs",
+   "start": 1742.5
+  },
+  {
+   "title": "When things fail: timeouts, retries, idempotency, and circuit breakers",
+   "start": 1888.9
+  },
+  {
+   "title": "The numbers that matter: the latency ladder",
+   "start": 2074.4
+  },
+  {
+   "title": "How much one machine can handle",
+   "start": 2198.9
+  },
+  {
+   "title": "Back-of-envelope math",
+   "start": 2349.0
+  },
+  {
+   "title": "Practice: say it out loud",
+   "start": 2675.7
+  },
+  {
+   "title": "Recap",
+   "start": 2804.1
+  }
+ ]
+}

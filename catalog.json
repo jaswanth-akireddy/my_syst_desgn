@@ -1,0 +1,49 @@
+{
+ "show": {
+  "title": "System Design Daily",
+  "subtitle": "Zero to hero in system design, one long episode at a time",
+  "description": "A long-form audio course on system design for software engineers. Two hosts, Asha and Dev, walk from the foundations through the interview playbook, patterns, technologies, case studies, senior-level depth and mock interviews.",
+  "base_url": "https://jaswanth-akireddy.github.io/my_syst_desgn/"
+ },
+ "phases": [
+  {"name": "Phase 1 · Foundations", "episodes": [
+   {"num": 1, "slug": "01-big-picture", "title": "The big picture: how you're graded, how a request travels, and the numbers to know"},
+   {"num": 2, "slug": "02-scaling-and-apis", "title": "Scaling and APIs: stateless services, load balancing, REST, GraphQL, gRPC, pagination, auth"},
+   {"num": 3, "slug": "03-databases", "title": "Databases: data modeling, relational vs NoSQL, indexes, transactions and isolation"},
+   {"num": 4, "slug": "04-caching", "title": "Caching: patterns, eviction, invalidation, stampedes, and CDNs"},
+   {"num": 5, "slug": "05-scaling-data", "title": "Scaling data: replication, sharding, hot spots, and consistent hashing"},
+   {"num": 6, "slug": "06-consistency", "title": "Consistency: CAP, PACELC, consistency models, quorums, and consensus"},
+   {"num": 7, "slug": "07-async-and-storage", "title": "Async systems and storage: queues, event streams, delivery guarantees, blob storage"}
+  ]},
+  {"name": "Phase 2 · The interview playbook", "episodes": [
+   {"num": 8, "slug": "08-running-the-interview", "title": "Running the interview: from requirements to deep dives, and how not to lose points"}
+  ]},
+  {"name": "Phase 3 · Patterns and technologies", "episodes": [
+   {"num": 9, "slug": "09-patterns-1", "title": "Patterns I: real-time updates, contention, scaling reads, scaling writes"},
+   {"num": 10, "slug": "10-patterns-2", "title": "Patterns II: large files, long-running jobs, workflows, idempotency, rate limiting"},
+   {"num": 11, "slug": "11-technologies-1", "title": "Technologies I: PostgreSQL, Redis, Kafka"},
+   {"num": 12, "slug": "12-technologies-2", "title": "Technologies II: DynamoDB, Cassandra, Elasticsearch, ZooKeeper, Flink, gateways, vector databases"}
+  ]},
+  {"name": "Phase 4 · Case studies", "episodes": [
+   {"num": 13, "slug": "13-url-shortener-rate-limiter", "title": "Design a URL shortener and a rate limiter", "star": true},
+   {"num": 14, "slug": "14-news-feed", "title": "Design a news feed", "star": true},
+   {"num": 15, "slug": "15-chat-and-notifications", "title": "Design a chat app and a notification system", "star": true},
+   {"num": 16, "slug": "16-ticket-booking", "title": "Design a ticket booking system", "star": true},
+   {"num": 17, "slug": "17-crawler-autocomplete-topk", "title": "Design a web crawler, search autocomplete, and top-K leaderboards", "star": true},
+   {"num": 18, "slug": "18-ride-sharing", "title": "Design a ride sharing app"},
+   {"num": 19, "slug": "19-video-and-file-sync", "title": "Design video streaming and file sync"},
+   {"num": 20, "slug": "20-payments-and-kv-store", "title": "Design a payment system and a distributed key-value store"},
+   {"num": 21, "slug": "21-ads-scheduler-docs", "title": "Design an ad click aggregator, a job scheduler, and collaborative editing"},
+   {"num": 22, "slug": "22-llm-chat-product", "title": "Design an LLM chat product"}
+  ]},
+  {"name": "Phase 5 · Senior and staff depth", "episodes": [
+   {"num": 23, "slug": "23-production", "title": "Running it in production: observability, deployments, multi-region, security"},
+   {"num": 24, "slug": "24-thinking-bigger", "title": "Thinking bigger: cost, overload, data pipelines, RAG infrastructure, staff-level scope"}
+  ]},
+  {"name": "Phase 6 · Mock interviews", "episodes": [
+   {"num": 25, "slug": "25-mocks-shortener-feed", "title": "Mock interviews: URL shortener and news feed (mid-level bar)"},
+   {"num": 26, "slug": "26-mocks-chat-tickets", "title": "Mock interviews: chat and ticket booking (mid-level bar)"},
+   {"num": 27, "slug": "27-mocks-payments-llm", "title": "Mock interviews: payments and an LLM serving platform (senior bar)"}
+  ]}
+ ]
+}

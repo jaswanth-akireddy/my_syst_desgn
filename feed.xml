@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+ <channel>
+  <title>System Design Daily</title>
+  <link>https://jaswanth-akireddy.github.io/my_syst_desgn/</link>
+  <language>en</language>
+  <description>A long-form audio course on system design for software engineers. Two hosts, Asha and Dev, walk from the foundations through the interview playbook, patterns, technologies, case studies, senior-level depth and mock interviews.</description>
+  <itunes:author>System Design Daily</itunes:author>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:category text="Technology"/>
+  <itunes:type>serial</itunes:type>
+  <item>
+   <title>02. Scaling and APIs: stateless services, load balancing, REST, GraphQL, gRPC, pagination, auth</title>
+   <guid isPermaLink="false">sdd-02-scaling-and-apis</guid>
+   <pubDate>Mon, 07 Dec 2026 06:00:00 +0000</pubDate>
+   <enclosure url="https://jaswanth-akireddy.github.io/my_syst_desgn/audio/02-scaling-and-apis.mp3" length="13696171" type="audio/mpeg"/>
+   <itunes:duration>00:38:02</itunes:duration>
+   <itunes:episode>2</itunes:episode>
+   <description>Scaling and APIs: stateless services, load balancing, REST, GraphQL, gRPC, pagination, auth</description>
+  </item>
+  <item>
+   <title>01. The big picture: how you&#x27;re graded, how a request travels, and the numbers to know</title>
+   <guid isPermaLink="false">sdd-01-big-picture</guid>
+   <pubDate>Sun, 06 Dec 2026 06:00:00 +0000</pubDate>
+   <enclosure url="https://jaswanth-akireddy.github.io/my_syst_desgn/audio/01-big-picture.mp3" length="17846682" type="audio/mpeg"/>
+   <itunes:duration>00:49:34</itunes:duration>
+   <itunes:episode>1</itunes:episode>
+   <description>The big picture: how you&#x27;re graded, how a request travels, and the numbers to know</description>
+  </item>
+ </channel>
+</rss>

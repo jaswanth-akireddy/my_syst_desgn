@@ -1,0 +1,369 @@
+{
+ "show": {
+  "title": "System Design Daily",
+  "subtitle": "Zero to hero in system design, one long episode at a time",
+  "description": "A long-form audio course on system design for software engineers. Two hosts, Asha and Dev, walk from the foundations through the interview playbook, patterns, technologies, case studies, senior-level depth and mock interviews.",
+  "base_url": "https://jaswanth-akireddy.github.io/my_syst_desgn/"
+ },
+ "phases": [
+  {
+   "name": "Phase 1 \u00b7 Foundations",
+   "episodes": [
+    {
+     "num": 1,
+     "slug": "01-big-picture",
+     "title": "The big picture: how you're graded, how a request travels, and the numbers to know",
+     "released": true,
+     "audio": "audio/01-big-picture.mp3",
+     "duration": 2974.3,
+     "chapters": [
+      {
+       "title": "Welcome",
+       "start": 0.0
+      },
+      {
+       "title": "What system design is",
+       "start": 98.6
+      },
+      {
+       "title": "How the interview works and how you're graded",
+       "start": 211.8
+      },
+      {
+       "title": "The path through this course",
+       "start": 490.9
+      },
+      {
+       "title": "Following one request: finding the server with DNS",
+       "start": 623.2
+      },
+      {
+       "title": "Opening a connection: TCP, UDP, QUIC, and TLS",
+       "start": 788.9
+      },
+      {
+       "title": "Sending the request: HTTP and API styles",
+       "start": 973.1
+      },
+      {
+       "title": "Load balancers: layer four and layer seven",
+       "start": 1173.4
+      },
+      {
+       "title": "Inside the data center: the life of a feed request",
+       "start": 1360.4
+      },
+      {
+       "title": "Live updates: polling, long polling, server-sent events, and WebSockets",
+       "start": 1506.0
+      },
+      {
+       "title": "Distance, regions, and CDNs",
+       "start": 1742.5
+      },
+      {
+       "title": "When things fail: timeouts, retries, idempotency, and circuit breakers",
+       "start": 1888.9
+      },
+      {
+       "title": "The numbers that matter: the latency ladder",
+       "start": 2074.4
+      },
+      {
+       "title": "How much one machine can handle",
+       "start": 2198.9
+      },
+      {
+       "title": "Back-of-envelope math",
+       "start": 2349.0
+      },
+      {
+       "title": "Practice: say it out loud",
+       "start": 2675.7
+      },
+      {
+       "title": "Recap",
+       "start": 2804.1
+      }
+     ],
+     "bytes": 17846682,
+     "script": "episodes/01-big-picture/script.md",
+     "notes_html": "<h1>01 \u2014 The big picture</h1>\n<h2>How you're graded</h2>\n<ul>\n<li>System design = fitting pieces together to meet user needs, at scale, surviving failures, at sensible cost. It's about <strong>trade-offs</strong>: say what you chose and <strong>why</strong>.</li>\n<li>Graded on <strong>structure</strong> (clarify before drawing), <strong>trade-offs</strong> (every choice has a \"because\"), <strong>depth</strong> (go deep on 1\u20132 parts), <strong>communication</strong> (think out loud).</li>\n<li><strong>Mid-level:</strong> solid fundamentals, a working design, good answers to the interviewer's probes. <strong>Senior:</strong> you drive the deep dives and raise risks and operations yourself.</li>\n<li>2026 shifts: higher bar; AI/LLM questions in general SWE loops; cost and operations scored; overbuilding is a red flag; depth beats breadth; endless \"it depends\" is penalized.</li>\n</ul>\n<h2>The request journey</h2>\n<table>\n<thead>\n<tr>\n<th>Step</th>\n<th>Key facts</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>DNS</td>\n<td>Name \u2192 IP; cached for the TTL so changes spread slowly; geo DNS and anycast route users to nearby servers</td>\n</tr>\n<tr>\n<td>TCP / UDP / QUIC</td>\n<td>TCP reliable and ordered (handshake = 1 round trip); UDP for real-time media; QUIC under HTTP/3</td>\n</tr>\n<tr>\n<td>TLS</td>\n<td>Encrypts and authenticates the server. Doesn't make the client trustworthy, so validate input and take user ID from the token</td>\n</tr>\n<tr>\n<td>HTTP</td>\n<td>Stateless, so any server can serve any request \u2192 horizontal scaling. HTTP/2 multiplexes requests over one connection</td>\n</tr>\n<tr>\n<td>APIs</td>\n<td>REST by default; gRPC between internal services; GraphQL when clients need very different data</td>\n</tr>\n<tr>\n<td>Load balancer</td>\n<td>L7 reads HTTP (route by path/header); L4 forwards connections (WebSockets). Round robin, least connections, hashing; health checks</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Standard skeleton:</strong> load balancer \u2192 stateless app servers \u2192 cache \u2192 database; blob storage + CDN for files; queue + workers for slow jobs.</p>\n<p><strong>Live updates</strong> (simplest first): polling \u2192 long polling \u2192 server-sent events (server\u2192client, auto-reconnect) \u2192 WebSockets (two-way, stateful, costly). Cross-server delivery via pub/sub.</p>\n<p><strong>Failures:</strong> timeouts on every call; retries with exponential backoff + jitter, capped; retry only idempotent operations (idempotency keys); circuit breakers (closed \u2192 open \u2192 half-open).</p>\n<h2>Numbers</h2>\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>RAM read</td>\n<td>~100 ns</td>\n</tr>\n<tr>\n<td>SSD random read</td>\n<td>~10\u2013100 \u00b5s</td>\n</tr>\n<tr>\n<td>Round trip within a data center</td>\n<td>&lt; 1 ms (1\u20132 ms across AZs)</td>\n</tr>\n<tr>\n<td>Cross-region</td>\n<td>~50\u2013150 ms+</td>\n</tr>\n<tr>\n<td>Redis hit / uncached DB query</td>\n<td>~1 ms / ~20\u201350 ms</td>\n</tr>\n<tr>\n<td>One Postgres</td>\n<td>a few TB, tens of thousands of simple QPS, think about sharding past ~10k writes/s</td>\n</tr>\n<tr>\n<td>One Redis node</td>\n<td>~100k ops/s</td>\n</tr>\n<tr>\n<td>One Kafka broker</td>\n<td>hundreds of thousands to ~1M small msgs/s</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Estimation:</strong> 1 day \u2248 10\u2075 s. 1M/day \u2248 10/s. Peak \u2248 2\u20133\u00d7 (much more for flash sales). Round hard, estimate only when it changes a decision, and never ignore your own numbers.\n- Photo app, 100M DAU: ~50k reads/s vs ~100 writes/s \u2192 read-heavy \u2192 cache + CDN; 20 TB/day of photos \u2192 object storage; metadata ~1 TB/yr \u2192 one DB.\n- Chat app, 50M DAU \u00d7 40 msgs: ~20k writes/s avg \u2192 write-heavy store (sharded or Cassandra); ~10M connections \u2192 ~200 connection servers + pub/sub.</p>\n<h2>Read more</h2>\n<ul>\n<li>Kleppmann &amp; Riccomini, <em>Designing Data-Intensive Applications</em> 2nd ed., ch. 1\u20132</li>\n<li>Hello Interview \u2014 Delivery, Networking Essentials, Numbers to Know</li>\n<li>System Design Primer \u2014 DNS, CDN, load balancers, latency numbers</li>\n</ul>"
+    },
+    {
+     "num": 2,
+     "slug": "02-scaling-and-apis",
+     "title": "Scaling and APIs: stateless services, load balancing, REST, GraphQL, gRPC, pagination, auth",
+     "released": true,
+     "audio": "audio/02-scaling-and-apis.mp3",
+     "duration": 2282.6,
+     "chapters": [
+      {
+       "title": "Welcome back",
+       "start": 0.0
+      },
+      {
+       "title": "Vertical scaling: a bigger machine",
+       "start": 67.2
+      },
+      {
+       "title": "Horizontal scaling: more machines",
+       "start": 166.4
+      },
+      {
+       "title": "What stateless really means",
+       "start": 225.6
+      },
+      {
+       "title": "Where state does live, and why it's harder",
+       "start": 469.8
+      },
+      {
+       "title": "Autoscaling",
+       "start": 538.1
+      },
+      {
+       "title": "Monolith or microservices",
+       "start": 669.0
+      },
+      {
+       "title": "Service discovery and the API gateway",
+       "start": 819.8
+      },
+      {
+       "title": "A growth story: from one server to millions of users",
+       "start": 912.9
+      },
+      {
+       "title": "API design: resources and verbs",
+       "start": 1077.8
+      },
+      {
+       "title": "Who is the user: never trust the body",
+       "start": 1248.4
+      },
+      {
+       "title": "Pagination",
+       "start": 1300.5
+      },
+      {
+       "title": "Versioning and changing an API safely",
+       "start": 1421.6
+      },
+      {
+       "title": "Authentication and authorization",
+       "start": 1493.6
+      },
+      {
+       "title": "Rate limiting and protecting the API",
+       "start": 1618.4
+      },
+      {
+       "title": "Slow operations: two oh two and status endpoints",
+       "start": 1693.1
+      },
+      {
+       "title": "Making APIs fast: HTTP caching and fewer round trips",
+       "start": 1800.2
+      },
+      {
+       "title": "Common mistakes in the API step",
+       "start": 1913.0
+      },
+      {
+       "title": "Practice: design two APIs out loud",
+       "start": 1967.8
+      },
+      {
+       "title": "Recap",
+       "start": 2134.5
+      }
+     ],
+     "bytes": 13696171,
+     "script": "episodes/02-scaling-and-apis/script.md",
+     "notes_html": "<h1>02 \u2014 Scaling and APIs</h1>\n<h2>Scaling</h2>\n<ul>\n<li><strong>Vertical</strong> (bigger box): no code changes, machines are huge now, but there's a ceiling, it gets expensive, and it's a single point of failure.</li>\n<li><strong>Horizontal</strong> (more boxes behind a load balancer): needs <strong>stateless</strong> app servers.</li>\n<li>Keeping servers stateless: sessions in Redis <strong>or</strong> signed tokens (JWT); files in object storage; local caches only as an optimization; scheduled jobs run once (separate worker or a lock).</li>\n<li>Tokens: fast, no lookup, hard to revoke \u2192 short-lived access token + revocable refresh token.</li>\n<li>The hard part is the <strong>stateful</strong> tier (DB, cache, queue). Say so.</li>\n<li><strong>Autoscaling:</strong> scale on CPU / RPS / queue length / connections; ~60% target for headroom; cooldowns; pre-scale for known spikes; <strong>connection pooling</strong> so app servers don't swamp the DB; <strong>drain</strong> before removing.</li>\n<li><strong>Growth story:</strong> 1 box \u2192 separate DB \u2192 LB + 2 stateless servers \u2192 cache + read replicas + CDN \u2192 queue + workers + autoscaling + monitoring \u2192 sharding, services, regions. Every box earns its place.</li>\n<li><strong>Monolith vs microservices:</strong> monolith is simpler; split for different scaling needs, clear ownership, failure isolation. Costs: network calls, no cross-service transactions, tracing, service discovery. Don't overbuild.</li>\n<li><strong>API gateway:</strong> single front door; auth, rate limiting, logging, routing. Keep it thin.</li>\n</ul>\n<h2>APIs</h2>\n<ul>\n<li>REST: plural nouns, HTTP verbs. <code>GET /posts/123</code>, <code>POST /posts</code>, <code>POST /posts/123/likes</code>.</li>\n<li>Idempotent: GET, PUT, DELETE. Not POST \u2192 idempotency keys for payments/bookings.</li>\n<li>Status codes: 200, 201, 204 \u00b7 400, 401 (who are you?), 403 (not allowed), 404, 409 (conflict, e.g. seat taken), 429 (rate limited) \u00b7 500, 503.</li>\n<li><strong>User comes from the token, never the body.</strong></li>\n<li><strong>Pagination:</strong> offset (simple, jump to page; slow when deep, shifts when data changes) vs <strong>cursor/keyset</strong> (stable and fast; use for feeds).</li>\n<li><strong>Versioning:</strong> adding is safe, removing or renaming breaks clients; <code>/v1</code>, <code>/v2</code>; run both during migration.</li>\n<li><strong>Auth:</strong> authentication = who; authorization = what. OIDC for login, short-lived tokens, API keys for partners, mTLS between services. Gateway validates tokens; the owning service checks permissions.</li>\n<li><strong>Slow work:</strong> <code>202 Accepted</code> + job ID + status endpoint, or push / webhook. Webhooks need retries, event IDs, and signatures.</li>\n<li><strong>Speed:</strong> Cache-Control, ETags (304s and optimistic concurrency), fewer round trips (backend-for-frontend), compression.</li>\n<li>Common mistakes: spending too long, endpoints that don't match requirements, trusting the client, no pagination, needless detail.</li>\n</ul>\n<h2>Practice answers</h2>\n<ul>\n<li>URL shortener: <code>POST /urls</code> \u2192 201 with code; <code>GET /{code}</code> \u2192 302 (analytics) vs 301 (cacheable, less load).</li>\n<li>Ticketing: <code>POST /events/{id}/reservations</code> (hold seats, 409 if taken) \u2192 <code>POST /bookings</code> with reservation ID and idempotency key.</li>\n</ul>\n<h2>Read more</h2>\n<ul>\n<li>Hello Interview \u2014 API Design</li>\n<li>Alex Xu, <em>System Design Interview</em> vol. 1, ch. 1 \"Scale from zero to millions of users\"</li>\n</ul>"
+    },
+    {
+     "num": 3,
+     "slug": "03-databases",
+     "title": "Databases: data modeling, relational vs NoSQL, indexes, transactions and isolation",
+     "released": false
+    },
+    {
+     "num": 4,
+     "slug": "04-caching",
+     "title": "Caching: patterns, eviction, invalidation, stampedes, and CDNs",
+     "released": false
+    },
+    {
+     "num": 5,
+     "slug": "05-scaling-data",
+     "title": "Scaling data: replication, sharding, hot spots, and consistent hashing",
+     "released": false
+    },
+    {
+     "num": 6,
+     "slug": "06-consistency",
+     "title": "Consistency: CAP, PACELC, consistency models, quorums, and consensus",
+     "released": false
+    },
+    {
+     "num": 7,
+     "slug": "07-async-and-storage",
+     "title": "Async systems and storage: queues, event streams, delivery guarantees, blob storage",
+     "released": false
+    }
+   ]
+  },
+  {
+   "name": "Phase 2 \u00b7 The interview playbook",
+   "episodes": [
+    {
+     "num": 8,
+     "slug": "08-running-the-interview",
+     "title": "Running the interview: from requirements to deep dives, and how not to lose points",
+     "released": false
+    }
+   ]
+  },
+  {
+   "name": "Phase 3 \u00b7 Patterns and technologies",
+   "episodes": [
+    {
+     "num": 9,
+     "slug": "09-patterns-1",
+     "title": "Patterns I: real-time updates, contention, scaling reads, scaling writes",
+     "released": false
+    },
+    {
+     "num": 10,
+     "slug": "10-patterns-2",
+     "title": "Patterns II: large files, long-running jobs, workflows, idempotency, rate limiting",
+     "released": false
+    },
+    {
+     "num": 11,
+     "slug": "11-technologies-1",
+     "title": "Technologies I: PostgreSQL, Redis, Kafka",
+     "released": false
+    },
+    {
+     "num": 12,
+     "slug": "12-technologies-2",
+     "title": "Technologies II: DynamoDB, Cassandra, Elasticsearch, ZooKeeper, Flink, gateways, vector databases",
+     "released": false
+    }
+   ]
+  },
+  {
+   "name": "Phase 4 \u00b7 Case studies",
+   "episodes": [
+    {
+     "num": 13,
+     "slug": "13-url-shortener-rate-limiter",
+     "title": "Design a URL shortener and a rate limiter",
+     "star": true,
+     "released": false
+    },
+    {
+     "num": 14,
+     "slug": "14-news-feed",
+     "title": "Design a news feed",
+     "star": true,
+     "released": false
+    },
+    {
+     "num": 15,
+     "slug": "15-chat-and-notifications",
+     "title": "Design a chat app and a notification system",
+     "star": true,
+     "released": false
+    },
+    {
+     "num": 16,
+     "slug": "16-ticket-booking",
+     "title": "Design a ticket booking system",
+     "star": true,
+     "released": false
+    },
+    {
+     "num": 17,
+     "slug": "17-crawler-autocomplete-topk",
+     "title": "Design a web crawler, search autocomplete, and top-K leaderboards",
+     "star": true,
+     "released": false
+    },
+    {
+     "num": 18,
+     "slug": "18-ride-sharing",
+     "title": "Design a ride sharing app",
+     "released": false
+    },
+    {
+     "num": 19,
+     "slug": "19-video-and-file-sync",
+     "title": "Design video streaming and file sync",
+     "released": false
+    },
+    {
+     "num": 20,
+     "slug": "20-payments-and-kv-store",
+     "title": "Design a payment system and a distributed key-value store",
+     "released": false
+    },
+    {
+     "num": 21,
+     "slug": "21-ads-scheduler-docs",
+     "title": "Design an ad click aggregator, a job scheduler, and collaborative editing",
+     "released": false
+    },
+    {
+     "num": 22,
+     "slug": "22-llm-chat-product",
+     "title": "Design an LLM chat product",
+     "released": false
+    }
+   ]
+  },
+  {
+   "name": "Phase 5 \u00b7 Senior and staff depth",
+   "episodes": [
+    {
+     "num": 23,
+     "slug": "23-production",
+     "title": "Running it in production: observability, deployments, multi-region, security",
+     "released": false
+    },
+    {
+     "num": 24,
+     "slug": "24-thinking-bigger",
+     "title": "Thinking bigger: cost, overload, data pipelines, RAG infrastructure, staff-level scope",
+     "released": false
+    }
+   ]
+  },
+  {
+   "name": "Phase 6 \u00b7 Mock interviews",
+   "episodes": [
+    {
+     "num": 25,
+     "slug": "25-mocks-shortener-feed",
+     "title": "Mock interviews: URL shortener and news feed (mid-level bar)",
+     "released": false
+    },
+    {
+     "num": 26,
+     "slug": "26-mocks-chat-tickets",
+     "title": "Mock interviews: chat and ticket booking (mid-level bar)",
+     "released": false
+    },
+    {
+     "num": 27,
+     "slug": "27-mocks-payments-llm",
+     "title": "Mock interviews: payments and an LLM serving platform (senior bar)",
+     "released": false
+    }
+   ]
+  }
+ ]
+}
